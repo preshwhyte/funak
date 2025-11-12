@@ -1,0 +1,7 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<h2>{{ announcement.title }}</h2>
+<p><small class="text-muted">Posted on {{ announcement.created_at|date:"M d, Y H:i" }}</small></p>
+<p>{{ announcement.body }}</p>
+<a href="{% url 'announcement_list' %}" class="btn btn-secondary">Back</a>
+{% endblock %}

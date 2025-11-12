@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-center">Our Photo Gallery</h2>
+
+  {% if user.is_authenticated and user.role == "admin" %}
+    <div class="text-center mb-4">
+      <a href="{% url 'gallery_create' %}" class="btn btn-success">+ Add Photo</a>
+    </div>
+  {% endif %}
+
+  <div class="row g-4">
+    {% for photo in photos %}
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="card shadow-sm border-0">
+        <img src="{{ photo.image.url }}" class="gallery-img" alt="{{ photo.title }}">
+        <div class="card-body text-center p-2">
+          <h6 class="card-title mb-1">{{ photo.title }}</h6>
+          {% if user.is_authenticated and user.role == "admin" %}
+            <a href="{% url 'gallery_edit' photo.id %}" class="btn btn-warning btn-sm">Edit</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .gallery-img {
+    height: 150px;          /* fixed height */
+    width: 100%;            /* full width */
+    object-fit: cover;      /* crop to fit */
+    object-position: top;   /* keep the top visible */
+    border-radius: 8px;
+  }
+</style>
+{% endblock %}

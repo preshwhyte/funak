@@ -1,0 +1,12 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h3>Edit Teacher: {{ teacher.user.get_full_name }}</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

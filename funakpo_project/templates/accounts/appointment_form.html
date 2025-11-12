@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="col-lg-8 my-6 mb-0 wow fadeInUp" data-wow-delay="0.1s">
+  <div class="bg-primary text-center p-5">
+    <h1 class="mb-4">Make Appointment</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <div class="form-floating">
+            {{ form.guardian_name }}
+            <label for="{{ form.guardian_name.id_for_label }}">Your Name</label>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-floating">
+            {{ form.guardian_email }}
+            <label for="{{ form.guardian_email.id_for_label }}">Your Email</label>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-floating">
+            {{ form.course_type }}
+            <label for="{{ form.course_type.id_for_label }}">Courses Type</label>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-floating">
+            {{ form.car_type }}
+            <label for="{{ form.car_type.id_for_label }}">Car Type</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-floating">
+            {{ form.message }}
+            <label for="{{ form.message.id_for_label }}">Message</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-dark w-100 py-3" type="submit">Submit</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Link to download CSV -->
+    <div class="mt-3">
+      <a href="{% url 'appointment_csv' %}" class="btn btn-light">Download CSV</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

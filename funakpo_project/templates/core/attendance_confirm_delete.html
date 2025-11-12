@@ -1,0 +1,11 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container">
+  <h2>Are you sure you want to delete attendance for {{ record.student }} on {{ record.date }}?</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'attendance_list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

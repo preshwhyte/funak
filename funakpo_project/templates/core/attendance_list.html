@@ -1,0 +1,28 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container">
+    <a href="{% url 'select_classroom' %}" class="btn btn-success mb-3">+ Mark Attendance</a>
+
+  <h2>Attendance Records</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in records %}
+      <tr>
+        <td>{{ record.student.user.get_full_name|default:record.student.user.username }}</td>
+        <td>{{ record.date }}</td>
+        <td>{{ record.get_status_display }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3">No attendance records yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

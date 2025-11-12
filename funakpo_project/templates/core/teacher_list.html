@@ -1,0 +1,32 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h3>Teachers</h3>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subject Specialization</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for teacher in teachers %}
+      <tr>
+        <td>{{ teacher.user.get_full_name }}</td>
+        <td>{{ teacher.user.email }}</td>
+        <td>{{ teacher.subject_specialization }}</td>
+        <td>
+          <a href="{% url 'teacher_edit' teacher.pk %}" class="btn btn-sm btn-primary">Edit</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">No teachers found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

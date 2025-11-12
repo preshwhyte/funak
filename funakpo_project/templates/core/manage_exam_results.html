@@ -1,0 +1,56 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h3>🧮 Manage Results for: {{ exam.title }} — {{ exam.classroom.name }}</h3>
+  <p><strong>Type:</strong> {{ exam.exam_type|title }} | <strong>Date:</strong> {{ exam.date }}</p>
+  
+  <form method="post">
+    {% csrf_token %}
+    <table class="table table-striped align-middle text-center mt-3">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Student</th>
+          <th>Subject</th>
+          <th>Midterm</th>
+          <th>Final</th>
+          <th>Total</th>
+          <th>Grade</th>
+          <th>Remark</th>
+          <th>Edit Individually</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ r.student.user.get_full_name }}</td>
+          <td>{{ r.subject.name }}</td>
+          <td>
+            <input type="number" step="0.01" min="0" max="100" 
+                   name="midterm_{{ r.id }}" value="{{ r.midterm_score }}" 
+                   class="form-control text-center">
+          </td>
+          <td>
+            <input type="number" step="0.01" min="0" max="100" 
+                   name="final_{{ r.id }}" value="{{ r.final_exam_score }}" 
+                   class="form-control text-center">
+          </td>
+          <td><strong>{{ r.total_score }}</strong></td>
+          <td>{{ r.grade }}</td>
+          <td>{{ r.remark }}</td>
+          <td>
+            <a href="{% url 'edit_result' r.id %}" class="btn btn-sm btn-outline-primary">✏️ Edit</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="mt-3 text-end">
+      <button type="submit" class="btn btn-success">💾 Save All Changes</button>
+      <a href="{% url 'all_results_by_exam' %}" class="btn btn-secondary">⬅ Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

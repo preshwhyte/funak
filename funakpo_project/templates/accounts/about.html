@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<!-- About Section Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5">
+            <!-- About Images -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="position-relative overflow-hidden ps-5 pt-5 h-100" style="min-height: 400px;">
+                    <img class="position-absolute w-100 h-100" 
+                         src="{% static 'img/about-1.jpg' %}" 
+                         alt="About Image 1" 
+                         style="object-fit: cover;">
+                    <img class="position-absolute top-0 start-0 bg-white pe-3 pb-3" 
+                         src="{% static 'img/about-2.jpg' %}" 
+                         alt="About Image 2" 
+                         style="width: 200px; height: 200px;">
+                </div>
+            </div>
+
+            <!-- About Text -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="h-100">
+                    <h6 class="text-primary text-uppercase mb-2">About Us</h6>
+                    <h1 class="display-6 mb-4"> we provide a place of excellence where children can achieve their full potential</h1>
+                    <p>
+                        We are working together to provide a stimulating and happy learning environment in which our team of highly trained staff provide quality teaching in well-resourced buildings to address the special needs of our pupils in partnership with parents and guardians. We want to create a school in which children:
+                    </p>
+                    <ul>
+                        <li>Are happy and safe</li>
+                        <li>Achieve behavior and standards we are proud of by following the ‘Funakpo Way’</li>
+                        <li>Are independent in their learning</li>
+                        <li>Promote respect for themselves, others, and the environment</li>
+                        <li>Develop enquiring minds and a spirit of curiosity</li>
+                    </ul>
+
+                    <p class="mb-4">
+                        <span style="color: rgb(84, 68, 231); font-weight: 800;">Our Vision:</span>
+                        To provide a place of excellence where children can achieve their full potential in their academic, creative, personal, physical, and moral development.
+                    </p>
+
+                    <p class="mb-4">
+                        <span style="color: rgb(84, 68, 231); font-weight: 800;">Our Goal:</span>
+                        To provide a stimulating and happy environment in which the unique needs and challenges of our pupils and students will be individually addressed. While working on this most important area, we also ensure we build in all our pupils and students:
+                    </p>
+
+                    <div class="row g-2 mb-4 pb-2">
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>Self-Esteem
+                        </div>
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>Self-Confidence
+                        </div>
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>Self-Reliance 
+                        </div>
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>Modern Facilities
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <a class="btn btn-primary py-3 px-5" href="#">Read More</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a class="d-inline-flex align-items-center btn btn-outline-primary border-2 p-2" href="tel:+09039849182">
+                                <span class="flex-shrink-0 btn-square bg-primary">
+                                    <i class="fa fa-phone-alt text-white"></i>
+                                </span>
+                                <span class="px-3">0903 984 9182</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End About Text -->
+        </div>
+    </div>
+</div>
+<!-- About Section End -->
+
+
+<!-- Team Section Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+            <h6 class="text-primary text-uppercase mb-2">Meet The Team</h6>
+            <h1 class="display-6 mb-4">🌟 Together We Educate, Inspire, and Lead</h1>
+        </div>
+
+        <div class="row g-0 team-items">
+            {% for member in members %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.{{ forloop.counter }}s">
+                <div class="team-item position-relative">
+                    <div class="position-relative">
+                        {% if member.image %}
+                            <img class="img-fluid" src="{{ member.image.url }}" alt="{{ member.full_name }}">
+                        {% else %}
+                            <img class="img-fluid" src="{% static 'img/default-team.jpg' %}" alt="{{ member.full_name }}">
+                        {% endif %}
+                        
+                        <div class="team-social text-center">
+                            {% if member.facebook %}
+                                <a class="btn btn-square btn-outline-primary border-2 m-1" href="{{ member.facebook }}"><i class="fab fa-facebook-f"></i></a>
+                            {% endif %}
+                            {% if member.twitter %}
+                                <a class="btn btn-square btn-outline-primary border-2 m-1" href="{{ member.twitter }}"><i class="fab fa-twitter"></i></a>
+                            {% endif %}
+                            {% if member.instagram %}
+                                <a class="btn btn-square btn-outline-primary border-2 m-1" href="{{ member.instagram }}"><i class="fab fa-instagram"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="bg-light text-center p-4">
+                        <h5 class="mt-2">{{ member.full_name }}</h5>
+                        <span>{{ member.role }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- See More Button -->
+        <div class="text-center mt-4">
+            <a href="{% url 'team_list' %}" class="btn btn-primary px-4">See More</a>
+        </div>
+    </div>
+</div>
+<!-- Team Section End -->
+
+{% endblock %}

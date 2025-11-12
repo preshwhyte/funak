@@ -1,0 +1,16 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container">
+  <h2>Select Classroom to Mark Attendance</h2>
+  <ul class="list-group">
+    {% for classroom in classrooms %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ classroom.name }}
+        <a href="{% url 'mark_attendance' classroom.id %}" class="btn btn-primary btn-sm">Mark Attendance</a>
+      </li>
+    {% empty %}
+      <li class="list-group-item">No classrooms found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

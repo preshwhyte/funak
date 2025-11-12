@@ -1,0 +1,80 @@
+{% extends "core/base_dashboard.html" %}
+{% load static%}
+{% block content %}
+
+<div class="container mt-5">
+  <h2>Welcome, {{ student.user.first_name }}</h2>
+
+<!-- Profile Info -->
+<div class="card shadow-sm p-4 mb-4 rounded-4">
+  <div class="row align-items-center">
+    
+    <!-- Left: Student Info -->
+    <div class="col-md-9">
+      <h5 class="mb-3">My Profile</h5>
+      <p><strong>Admission No:</strong> {{ student.admission_no }}</p>
+      <p><strong>Class:</strong> {{ classroom.name|default:"No classroom" }}</p>
+    </div>
+
+<!-- Profile Info -->
+<div class="card shadow-sm p-4 mb-4 rounded-4">
+  <div class="row align-items-center g-3">
+    
+    <!-- Student Info -->
+    <div class="col-12 col-md-9">
+      <h5 class="mb-3 text-primary fw-bold">My Profile</h5>
+      <p class="mb-2"><strong>Admission No:</strong> {{ student.admission_no }}</p>
+      <p class="mb-0"><strong>Class:</strong> {{ classroom.name|default:"No classroom" }}</p>
+    </div>
+
+    <!-- Profile Picture -->
+    <div class="col-12 col-md-3 text-md-end text-center">
+      {% if request.user.profile_picture %}
+        <img src="{{ request.user.profile_picture.url }}" 
+             class="rounded-circle shadow-lg border border-3 border-light"
+             style="width: 100px; height: 100px; object-fit: cover;">
+      {% else %}
+        <img src="{% static 'images/default-avatar.png' %}" 
+             class="rounded-circle shadow-lg border border-3 border-light"
+             style="width: 100px; height: 100px; object-fit: cover;">
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+
+
+
+  <!-- Subjects -->
+  <div class="card shadow-sm p-3 mb-4 rounded-4">
+    <h5>My Subjects</h5>
+    <ul>
+      {% for subject in subjects %}
+        <li>{{ subject.name }}</li>
+      {% empty %}
+        <li>No subjects assigned yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Announcements -->
+   <div class="card shadow-sm p-3 mb-4 rounded-4">
+    <h5 class="mb-3">📢 Announcements</h5>
+    {% if announcements %}
+      {% for ann in announcements %}
+        <div class="alert alert-info mb-2 rounded-3">
+      <strong>{{ ann.title }}</strong> - {{ ann.body|truncatewords:15 }}
+      <a href="{% url 'announcement_detail' ann.pk %}" class="ms-2 small">Read more</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">No announcements available.</p>
+    {% endif %}
+  </div>
+  <!-- Results Link -->
+  <div class="text-center">
+    <a href="{% url 'student_results' %}" class="btn btn-primary">📊 View My Results</a>
+  </div>
+</div>
+{% endblock %}

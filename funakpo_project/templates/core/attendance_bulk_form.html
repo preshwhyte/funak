@@ -1,0 +1,29 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container">
+  <h2>Mark Attendance - {{ classroom.name }} ({{ today }})</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for form in formset %}
+        <tr>
+          <td>
+            {{ form.instance.student.user.get_full_name|default:form.instance.student.user.username }}
+            {{ form.student }} <!-- hidden field -->
+          </td>
+          <td>{{ form.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-success">Save Attendance</button>
+  </form>
+</div>
+{% endblock %}

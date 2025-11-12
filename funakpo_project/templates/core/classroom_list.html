@@ -1,0 +1,37 @@
+{% extends "core/base_dashboard.html" %}
+{% block title %}Classrooms{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Classrooms</h2>
+    <a href="{% url 'classroom_create' %}" class="btn btn-primary mb-3">+ Add Classroom</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Level</th>
+                <th>Next Class</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for classroom in classrooms %}
+            <tr>
+                <td>{{ classroom.name }}</td>
+                <td>{{ classroom.level }}</td>
+                <td>{{ classroom.next_class }}</td>
+                <td>{{ classroom.description|default:"-" }}</td>
+                <td>
+                    <a href="{% url 'classroom_update' classroom.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'classroom_delete' classroom.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No classrooms yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

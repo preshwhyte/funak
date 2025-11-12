@@ -1,0 +1,95 @@
+{% extends "core/base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4">Teacher Dashboard</h2>
+
+  <!-- Teacher Info -->
+  <div class="card shadow-sm p-3 mb-4 rounded-4">
+    <h5 class="mb-2">Welcome, {{ request.user.get_full_name|default:request.user.username }}</h5>
+    <p class="text-muted mb-0">
+      You are logged in as <strong>{{ request.user.role|title }} (ID: {{ teacher.staff_id }})</strong>.
+    </p>
+  </div>
+
+
+
+ <!-- Announcements -->
+  <div class="card shadow-sm p-3 mb-4 rounded-4">
+    <h5 class="mb-3">📢 Announcements</h5>
+    {% if announcements %}
+      {% for ann in announcements %}
+        <div class="alert alert-info mb-2 rounded-3">
+      <strong>{{ ann.title }}</strong> - {{ ann.body|truncatewords:15 }}
+      <a href="{% url 'announcement_detail' ann.pk %}" class="ms-2 small">Read more</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">No announcements available.</p>
+    {% endif %}
+  </div>
+
+
+<!-- Above the Classes & Students card -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">Your Classes & Students</h5>
+  <a href="{% url 'create_exam' %}" class="btn btn-sm btn-primary">➕ Create Exam</a>
+</div>
+
+
+
+
+  <!-- Classes and Students -->
+  <div class="card shadow-sm p-4 rounded-4">
+    <h5 class="mb-3">Your Classes & Students</h5>
+
+    {% if classrooms %}
+      {% for classroom in classrooms %}
+      <div class="mb-4">
+        <h6 class="mb-3">{{ classroom.name }} — {{ classroom.description|default:"No description" }}</h6>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Student</th>
+                <th>Admission No</th>
+                <th>Enter Results</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in classroom.students.all %}
+              <tr>
+                <td>{{ student.user.get_full_name|default:student.user.username }}</td>
+                <td>{{ student.admission_no }}</td>
+                <td>
+                  {% if exams %}
+                    {% for exam in exams %}
+                      {% if exam.classroom.id == classroom.id %}
+                        <a href="{% url 'enter_result' exam.id %}" 
+                           class="btn btn-sm btn-outline-primary mb-1">
+                          ✏️ {{ exam.title }}
+                        </a>
+                      {% endif %}
+                    {% endfor %}
+                  {% else %}
+                    <span class="text-muted">No exams created yet.</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="3" class="text-center text-muted">No students in this class.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">You have not been assigned to any class yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

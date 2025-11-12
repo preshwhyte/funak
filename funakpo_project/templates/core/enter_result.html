@@ -1,0 +1,60 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Enter or Edit Results for {{ exam.title }} - {{ exam.classroom.name }}</h3>
+
+  <form method="post">
+    {% csrf_token %}
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Student</th>
+          {% for subject in subjects %}
+            <th colspan="2">{{ subject.name }}</th>
+          {% endfor %}
+        </tr>
+        <tr>
+          <th></th>
+          {% for subject in subjects %}
+            <th>Midterm</th>
+            <th>Final</th>
+          {% endfor %}
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for student in students %}
+        <tr>
+          <td><strong>{{ student.user.get_full_name }}</strong></td>
+          {% for subject in subjects %}
+            {% with key=student.id|stringformat:"s"|add:"_"|add:subject.id|stringformat:"s" %}
+              {% with result=results_lookup.key %}
+              {% endwith %}
+              <td>
+                <input type="number" 
+                       name="midterm_{{ student.id }}_{{ subject.id }}"
+                       value="{{ results_lookup.key.midterm_score|default:0 }}"
+                       class="form-control text-center"
+                       min="0" max="100" step="0.01">
+              </td>
+              <td>
+                <input type="number" 
+                       name="final_{{ student.id }}_{{ subject.id }}"
+                       value="{{ results_lookup.key.final_exam_score|default:0 }}"
+                       class="form-control text-center"
+                       min="0" max="100" step="0.01">
+              </td>
+            {% endwith %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="mt-3 text-end">
+      <button type="submit" class="btn btn-success">💾 Save / Update Results</button>
+      <a href="{% url 'exam_list' %}" class="btn btn-secondary">⬅ Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

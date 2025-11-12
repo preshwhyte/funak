@@ -1,0 +1,17 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<h2>Announcements</h2>
+{% if user.role in "admin teacher" %}
+<a href="{% url 'announcement_create' %}" class="btn btn-success mb-3">+ New Announcement</a>
+{% endif %}
+<ul class="list-group">
+  {% for ann in announcements %}
+  <li class="list-group-item">
+    <a href="{% url 'announcement_detail' ann.id %}">{{ ann.title }}</a>
+    <small class="text-muted">— {{ ann.created_at|date:"M d, Y H:i" }}</small>
+  </li>
+  {% empty %}
+  <li class="list-group-item">No announcements yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

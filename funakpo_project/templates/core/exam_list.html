@@ -1,0 +1,37 @@
+{% extends "core/base_dashboard.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Exams</h2>
+  <a href="{% url 'create_exam' %}" class="btn btn-success mb-3">+ Create Exam</a>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Title</th>
+        <th>Classroom</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for exam in exams %}
+      <tr>
+        <td>{{ exam.title }}</td>
+        <td>{{ exam.classroom.name }}</td>
+        <td>{{ exam.date }}</td>
+        <td>{{ exam.get_exam_type_display }}</td>
+        <td>
+          <a href="{% url 'enter_result' exam.id %}" class="btn btn-primary btn-sm">Enter Results</a>
+        </td>
+
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="text-center">No exams created yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-center">Our Team</h2>
+
+  {% if user.is_authenticated and user.role == "admin" %}
+    <div class="text-center mb-4">
+      <a href="{% url 'team_create' %}" class="btn btn-success">+ Add Member</a>
+    </div>
+  {% endif %}
+
+  <div class="row g-4">
+    {% for member in members %}
+    <div class="col-lg-3 col-md-6">
+      <div class="team-item position-relative">
+        <div class="position-relative">
+          <img class="img-fluid" src="{{ member.image.url }}" alt="">
+          <div class="team-social text-center">
+            {% if member.facebook %}
+              <a class="btn btn-square btn-outline-primary border-2 m-1" href="{{ member.facebook }}"><i class="fab fa-facebook-f"></i></a>
+            {% endif %}
+            {% if member.twitter %}
+              <a class="btn btn-square btn-outline-primary border-2 m-1" href="{{ member.twitter }}"><i class="fab fa-twitter"></i></a>
+            {% endif %}
+            {% if member.instagram %}
+              <a class="btn btn-square btn-outline-primary border-2 m-1" href="{{ member.instagram }}"><i class="fab fa-instagram"></i></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="bg-light text-center p-4">
+          <h5 class="mt-2">{{ member.full_name }}</h5>
+          <span>{{ member.role }}</span>
+
+          {% if user.is_authenticated and user.role == "admin" %}
+            <div class="mt-2">
+              <a href="{% url 'team_edit' member.id %}" class="btn btn-warning btn-sm">Edit</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
